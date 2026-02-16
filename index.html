@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reky Business Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h1>Reky Analyse</h1>
+            <p class="subtitle">Bedrijfsinformatie voor de Schoonste Bommenlegger</p>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Rapport Titel</label>
+                    <input type="text" id="reportTitle" value="Q1 Tunnel Prestatiebeoordeling">
+                </div>
+
+                <div class="control-group">
+                    <label>Reky Activiteit</label>
+                    <button id="randomizeBtn">Genereer Nieuw Scenario</button>
+                </div>
+
+                <div class="control-group">
+                    <label>Upload Infographic</label>
+                    <input type="file" id="uploadInput" accept="image/*">
+                </div>
+
+                <div class="control-group">
+                    <label>Thema</label>
+                    <select id="themeSelect">
+                        <option value="corporate">Blue Chip Zakelijk</option>
+                        <option value="urgent">Urgent Rood</option>
+                        <option value="nature">Milieuvriendelijk Groen</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button id="exportBtn" class="primary-btn">Exporteer naar JPG</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="preview-area">
+            <div id="infographic" class="infographic-container">
+                <div id="stampContainer" class="stamp"></div>
+                <div class="coffee-stain"></div>
+                <header class="info-header">
+                    <div class="logo">REKY B.V.</div>
+                    <h2 id="displayTitle">Q1 Tunnel Prestatiebeoordeling</h2>
+                    <div class="date">16 Februari 2026</div>
+                </header>
+
+                <div class="content-grid">
+                    <div class="card stat-card">
+                        <h3>Tunneltijd (Min)</h3>
+                        <div class="big-number" id="tunnelTime">5</div>
+                        <div class="trend down">▼ 12% vs Vorig Jaar</div>
+                    </div>
+                    <div class="card stat-card">
+                        <h3>Broekongevallen</h3>
+                        <div class="big-number" id="pantsSoiled">1</div>
+                        <div class="trend up">▲ 100% vs Vorig Jaar</div>
+                    </div>
+                    <div class="card stat-card">
+                        <h3>Valpartijen</h3>
+                        <div class="big-number" id="bikeFalls">10</div>
+                        <div class="trend up">▲ Kritiek Niveau</div>
+                    </div>
+
+                    <div class="card chart-card wide">
+                        <h3>Prestatie Traject</h3>
+                        <canvas id="performanceChart"></canvas>
+                        <img id="uploadedImage" style="display: none; width: 100%; border-radius: 4px;" />
+                        <div id="loadingBar"
+                            style="display: none; margin-top: 1rem; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden;">
+                            <div id="loadingProgress"
+                                style="width: 0%; height: 100%; background: #3b82f6; transition: width 0.2s;"></div>
+                        </div>
+                    </div>
+
+                    <div class="card key-insight">
+                        <h3>Management Samenvatting</h3>
+                        <p id="executiveSummary">
+                            Ondanks initieel optimisme spendeerde het subject 5 minuten in een tunnel en viel 10 keer.
+                            Hygiëne KPI's zijn niet behaald door onverwachte fecale incidenten.
+                        </p>
+                    </div>
+                </div>
+
+                <footer class="info-footer">
+                    VERTROUWELIJK - ALLEEN VOOR INTERN GEBRUIK - REKY ANALYSE
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
